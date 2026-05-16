@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacSailing · School Group Program Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{--blue:#0056A0;--mid:#3A7FC1;--pale:#D6E8F7;--dark:#0D3A6B;--deep:#07223F;--off:#F5F8FC;--text:#1a2e3b;--muted:#5a7a96;--border:#D0DDED;--accent:#F4A24D;--success:#2E9E6B;--danger:#C0392B;--warn:#E67E22;--purple:#6D28D9;--r:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#fff;color:var(--text);min-height:100vh}
+
+/* ROLE TOGGLE */
+#role-toggle{position:sticky;top:0;z-index:50;background:white;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:8px}
+.toggle-btn{padding:8px 22px;border-radius:20px;font-family:'Lato',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:white;color:var(--muted);transition:all .2s}
+.toggle-btn.active{background:var(--blue);color:white;border-color:var(--blue)}
+.toggle-label{font-size:.78rem;color:var(--muted);font-weight:700;margin-right:4px}
+
+/* ROLE SECTIONS */
+.lead-only{display:block}
+.support-only{display:none}
+body.support-view .lead-only{display:none}
+body.support-view .support-only{display:block}
+body.support-view .lead-badge{display:none}
+body.support-view .support-badge{display:inline-block}
+.lead-badge{display:inline-block}
+.support-badge{display:none}
+
+/* HERO */
+.hero{background:linear-gradient(140deg,var(--deep) 0%,var(--dark) 55%,var(--blue) 100%);padding:40px 32px 36px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 50'%3E%3Cpath fill='%23F5F8FC' d='M0,25L80,28C160,32,320,38,480,36C640,34,800,25,960,22C1120,19,1280,23,1360,26L1440,28L1440,50L0,50Z'/%3E%3C/svg%3E") no-repeat bottom;background-size:cover}
+.hero img{width:130px;margin-bottom:18px;display:block}
+.hero .tag{display:inline-block;background:rgba(244,162,77,.18);border:1px solid rgba(244,162,77,.5);color:var(--accent);font-size:.62rem;text-transform:uppercase;letter-spacing:.18em;padding:4px 12px;border-radius:20px;margin-bottom:10px;font-weight:700}
+.hero h1{font-weight:900;color:white;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.1;margin-bottom:8px}
+.hero p{color:rgba(255,255,255,.62);font-size:.9rem;max-width:520px;line-height:1.65}
+
+/* LAYOUT */
+.page{background:var(--off);padding:20px 20px 40px}
+.card{background:white;border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.card-hdr{padding:11px 18px;display:flex;align-items:center;gap:8px}
+.card-hdr.blue{background:var(--pale);border-bottom:2px solid var(--blue)}
+.card-hdr.blue p{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--blue)}
+.card-hdr.green{background:#EDFBF3;border-bottom:2px solid var(--success)}
+.card-hdr.green p{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#1A7048}
+.card-hdr.amber{background:#FFF5EB;border-bottom:2px solid var(--warn)}
+.card-hdr.amber p{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#A65100}
+.card-hdr.red{background:#FEF2F2;border-bottom:2px solid var(--danger)}
+.card-hdr.red p{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--danger)}
+.card-hdr.dark{background:var(--blue);border-bottom:none}
+.card-hdr.dark p{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:white}
+.card-body{padding:14px 18px}
+h3.sub{font-size:13px;font-weight:700;color:var(--blue);margin:16px 0 8px}
+h3.sub:first-child{margin-top:0}
+p.lead{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:12px}
+ul.st{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+ul.st li{font-size:.86rem;color:var(--text);padding-left:14px;position:relative;line-height:1.5}
+ul.st li::before{content:'▸';position:absolute;left:0;color:var(--mid);font-size:.65rem;top:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.inner-card{background:var(--off);border-radius:8px;padding:12px 14px}
+.inner-card h4{font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:6px}
+.al{border-radius:8px;padding:11px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+.al-i{background:var(--pale);border-left:3px solid var(--mid)}
+.al-s{background:#EDFBF3;border-left:3px solid var(--success)}
+.al-w{background:#FFF5EB;border-left:3px solid var(--warn)}
+.al-d{background:#FEF2F2;border-left:3px solid var(--danger)}
+.ai{font-size:1rem;flex-shrink:0;margin-top:1px}
+.at{font-size:.83rem;line-height:1.6;color:var(--text)}
+.at strong{font-weight:700}
+.tw{overflow-x:auto;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{background:var(--blue);color:white;padding:8px 12px;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+th:first-child{border-radius:5px 0 0 0}th:last-child{border-radius:0 5px 0 0}
+td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;font-size:.83rem}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--off)}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tblock{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
+.tblock:last-child{border-bottom:none}
+.ttime{min-width:72px;font-size:.78rem;font-weight:700;color:var(--blue);padding-top:2px;flex-shrink:0}
+.tcontent{flex:1}
+.tcontent h4{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.tcontent p{font-size:.83rem;color:var(--muted);line-height:1.55;margin-bottom:4px}
+.phase-badge{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:5px}
+.phase-badge.prep{background:#FFF5EB;color:#A65100}
+.phase-badge.brief{background:var(--pale);color:var(--blue)}
+.phase-badge.water{background:#EDFBF3;color:#1A7048}
+.phase-badge.land{background:#F3F0FD;color:var(--purple)}
+.phase-badge.wrap{background:var(--off);color:var(--muted)}
+
+/* ROLE CARDS */
+.role-card{border-radius:8px;padding:12px 14px;margin-bottom:8px;border-left:4px solid}
+.role-card.lead{background:var(--pale);border-color:var(--blue)}
+.role-card.lead h4{color:var(--blue);font-size:.82rem;font-weight:700;margin-bottom:5px}
+.role-card.beach{background:#EDFBF3;border-color:var(--success)}
+.role-card.beach h4{color:#1A7048;font-size:.82rem;font-weight:700;margin-bottom:5px}
+.role-card.support{background:#FFF5EB;border-color:var(--warn)}
+.role-card.support h4{color:#A65100;font-size:.82rem;font-weight:700;margin-bottom:5px}
+.role-card.hobie{background:#F3F0FD;border-color:var(--purple)}
+.role-card.hobie h4{color:var(--purple);font-size:.82rem;font-weight:700;margin-bottom:5px}
+
+/* STAFFING TABLE */
+.staff-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.staff-row:last-child{border-bottom:none}
+.staff-num{font-size:1.1rem;font-weight:900;color:var(--blue);min-width:36px}
+.staff-info h4{font-size:.88rem;font-weight:700;color:var(--text)}
+.staff-info p{font-size:.78rem;color:var(--muted)}
+
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+
+
+/* ACCORDION */
+.acc-item{background:white;border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.acc-hdr{padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .15s;user-select:none}
+.acc-hdr:hover{background:var(--off)}
+.acc-hdr.open{background:var(--pale)}
+.acc-hdr.open .acc-title{color:var(--blue)}
+.acc-hdr.open .acc-chevron{transform:rotate(180deg)}
+.acc-title{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+.acc-title .acc-icon{font-size:1rem}
+.acc-chevron{color:var(--muted);font-size:.75rem;transition:transform .25s;flex-shrink:0}
+.acc-body{display:none;padding:14px 18px;border-top:1px solid var(--border)}
+.acc-body.open{display:block}
+.acc-hdr.blue-hdr{background:var(--pale);border-bottom:2px solid var(--blue)}
+.acc-hdr.blue-hdr .acc-title{color:var(--blue)}
+.acc-hdr.green-hdr{background:#EDFBF3;border-bottom:2px solid var(--success)}
+.acc-hdr.green-hdr .acc-title{color:#1A7048}
+.acc-hdr.amber-hdr{background:#FFF5EB;border-bottom:2px solid var(--warn)}
+.acc-hdr.amber-hdr .acc-title{color:#A65100}
+.acc-hdr.red-hdr{background:#FEF2F2;border-bottom:2px solid var(--danger)}
+.acc-hdr.red-hdr .acc-title{color:var(--danger)}
+.acc-hdr.dark-hdr{background:var(--blue)}
+.acc-hdr.dark-hdr .acc-title{color:white}
+.acc-hdr.dark-hdr .acc-chevron{color:rgba(255,255,255,.7)}
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tag">Training Add-On · Staff Hub</div>
+  <h1>School Group Program Guide</h1>
+  <p>Everything you need to plan, run, and debrief a school group session.</p>
+</div>
+
+<div id="role-toggle">
+  <span class="toggle-label">Viewing as:</span>
+  <button class="toggle-btn active" id="btn-lead" onclick="setRole('lead')">Lead Instructor</button>
+  <button class="toggle-btn" id="btn-support" onclick="setRole('support')">Support Instructor</button>
+</div>
+
+
+<div class="page">
+<div style="display:flex;justify-content:flex-end;gap:8px;padding:0 0 12px">
+  <button onclick="openAll()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:.78rem;color:var(--muted);cursor:pointer;font-family:Lato,sans-serif">Expand all</button>
+  <button onclick="closeAll()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:.78rem;color:var(--muted);cursor:pointer;font-family:Lato,sans-serif">Collapse all</button>
+</div>
+
+
+<!-- ══ OVERVIEW ══ -->
+<div class="acc-item">
+  <div class="acc-hdr blue-hdr open" onclick="toggleAcc(this)">
+    <span class="acc-title"><span class="acc-icon">📋</span>Program Overview</span>
+    <span class="acc-chevron">▼</span>
+  </div>
+  <div class="acc-body open">
+    <p class="lead">School groups are one of MacSailing's most high-energy sessions. Students arrive with little to no sailing experience, limited time, and high excitement. Your job is to deliver a safe, fun, memorable experience in 3 hours — and leave every student wanting to come back.</p>
+    <div class="g3">
+      <div class="inner-card"><h4>🎯 Goal</h4><p style="font-size:.83rem;color:var(--muted);line-height:1.55">Safe, fun experience on the water. Every student in a boat. Leave with a smile and a story.</p></div>
+      <div class="inner-card"><h4>⏱️ Format</h4><p style="font-size:.83rem;color:var(--muted);line-height:1.55">3 hours total. 30 min briefing, 75 min on water, 25 min derig, 20 min debrief.</p></div>
+      <div class="inner-card"><h4>👥 Group sizes</h4><p style="font-size:.83rem;color:var(--muted);line-height:1.55">Small: 10–30 students. Large: 30–50 students split into two groups.</p></div>
+    </div>
+    <div class="tw"><table>
+      <tr><th>Boat</th><th>Students per boat</th><th>When to use</th></tr>
+      <tr><td><strong>RS Zest</strong></td><td>2–3 students</td><td>Standard — most school groups</td></tr>
+      <tr><td><strong>Escape</strong></td><td>2–3 students</td><td>Larger groups — run alongside Zests</td></tr>
+      <tr><td><strong>Hobie Getaway</strong></td><td>Up to 4 students + coach</td><td>Junior coaches, mixed ability, when coach boats are limited</td></tr>
+    </table></div>
+    <div class="al al-i"><div class="ai">🌊</div><div class="at"><strong>Hobie advantage:</strong> A junior coach can sail the Hobie with up to 4 students aboard — no separate coach boat needed. Useful when you're short on coach boat operators or want to give students a more hands-on experience with an instructor in the boat.</div></div>
+  </div>
+</div>
+
+<!-- ══ STAFFING ══ -->
+<div class="acc-item">
+  <div class="acc-hdr blue-hdr" onclick="toggleAcc(this)">
+    <span class="acc-title"><span class="acc-icon">📋</span>Staffing & Roles</span>
+    <span class="acc-chevron">▼</span>
+  </div>
+  <div class="acc-body">
+    <div class="card-body">
+    <h3 class="sub">Small Group (10–30 students)</h3>
+    <div class="tw"><table>
+      <tr><th>Role</th><th>Number</th><th>Responsibility</th></tr>
+      <tr><td><strong>Lead Instructor</strong></td><td>1</td><td>Runs the session end to end — briefing, water oversight, debrief</td></tr>
+      <tr><td><strong>Beach Manager</strong></td><td>1</td><td>Gear setup, launch, shore safety, radio monitor</td></tr>
+      <tr><td><strong>Support Instructors</strong></td><td>1 per 5 students</td><td>On-water coaching, 1–2 boats each</td></tr>
+      <tr><td><strong>Coach Boats</strong></td><td>2–4 on water</td><td>1 per 4–5 student boats</td></tr>
+    </table>
+  </div>
+</div>
+
+    <h3 class="sub">Large Group (30–50 students)</h3>
+    <div class="tw"><table>
+      <tr><th>Role</th><th>Number</th><th>Responsibility</th></tr>
+      <tr><td><strong>Overall Manager</strong></td><td>1</td><td>Coordinates both groups, escalation point, final decisions</td></tr>
+      <tr><td><strong>Group Lead</strong></td><td>2 (one per group)</td><td>Runs their group independently — briefing, water, debrief</td></tr>
+      <tr><td><strong>Beach Manager</strong></td><td>1–2</td><td>Gear, launch, shore safety across both groups</td></tr>
+      <tr><td><strong>Support Instructors</strong></td><td>1 per 5 students</td><td>On-water coaching per group</td></tr>
+      <tr><td><strong>Launch Staff</strong></td><td>2 (one per group)</td><td>Manages launch sequence for their group</td></tr>
+    </table></div>
+
+
+    <h3 class="sub">Instructor-to-Student Ratios by Program</h3>
+    <p class="lead">Use this table to confirm staffing before the session. School Groups are highlighted.</p>
+    <div class="tw"><table>
+      <tr><th>Program</th><th>1 coach</th><th>2 coach</th><th>3 coach</th><th>4 coach</th><th>5 coach</th><th>6 coach</th><th>7 coach</th><th>Max</th></tr>
+      <tr><td>Beach Kids</td><td>1–4</td><td>5–10</td><td>11–14</td><td></td><td></td><td></td><td></td><td>14</td></tr>
+      <tr><td>Opti</td><td>1–4</td><td>5–10</td><td>11–14</td><td>15–20</td><td>20–24</td><td>24–26</td><td></td><td>26</td></tr>
+      <tr><td>Escape</td><td>1–4</td><td>5–10</td><td>11–14</td><td>15–20</td><td></td><td></td><td></td><td>26</td></tr>
+      <tr><td>CANSail 1</td><td>1–4</td><td>5–10</td><td>11–14</td><td>15–20</td><td></td><td></td><td></td><td>24</td></tr>
+      <tr><td>CANSail 2</td><td>1–4</td><td>5–10</td><td>11–14</td><td>15–20</td><td></td><td></td><td></td><td>24</td></tr>
+      <tr><td>CS 3/4 (420 only)</td><td>1–6</td><td>7–12</td><td>13–16</td><td>17–22</td><td></td><td></td><td></td><td>22</td></tr>
+      <tr><td>Canoe</td><td>1–6</td><td>7–14</td><td>15–20</td><td>21–25</td><td>26–30</td><td>31–36</td><td></td><td>36</td></tr>
+      <tr><td>BS</td><td>1–8</td><td>9–16</td><td>17–22</td><td>23–28</td><td>29–34</td><td>34–40</td><td></td><td>40</td></tr>
+      <tr><td>Eco</td><td>1–8</td><td>9–16</td><td>17–22</td><td>23–28</td><td>29–34</td><td>34–40</td><td></td><td>36</td></tr>
+      <tr><td>Adult CS 1</td><td>1–6</td><td>7–10</td><td>11–14</td><td>15–20</td><td></td><td></td><td></td><td>20</td></tr>
+      <tr><td>Adult CS 2</td><td>1–6</td><td>7–10</td><td>11–14</td><td>15–20</td><td></td><td></td><td></td><td>20</td></tr>
+      <tr><td>Sail Lasers</td><td>1–4</td><td></td><td></td><td></td><td></td><td></td><td></td><td>4</td></tr>
+      <tr><td>Basic Cruising</td><td>1–5</td><td></td><td></td><td></td><td></td><td></td><td></td><td>—</td></tr>
+      <tr style="background:#EFF6FF;font-weight:700"><td><strong>School Group</strong></td><td>1–4</td><td>5–10</td><td>11–15</td><td>16–20</td><td>21–25</td><td>26–30</td><td>31–35</td><td>35</td></tr>
+    </table></div>
+    <div class="al al-i"><div class="ai">💡</div><div class="at"><strong>School groups max out at 35 students with 7 coaches.</strong> For groups larger than 35, split into two independent groups each with their own lead instructor.</div></div>
+    <div class="al al-w"><div class="ai">⚠️</div><div class="at"><strong>Large groups:</strong> Two courses minimum 100m apart. Tie coach boats to dock before students arrive. 1 coach boat stays on beach for ferrying at all times.</div></div>
+
+    <h3 class="sub">Roles at a glance</h3>
+    <div class="g2">
+      <div class="role-card lead"><h4>👤 Lead Instructor</h4><ul class="st"><li>Runs classroom briefing</li><li>Oversees launch sequence</li><li>Patrols on water in coach boat</li><li>Manages contingencies</li><li>Leads group debrief</li><li>Leads team debrief after</li></ul></div>
+      <div class="role-card beach"><h4>🏖️ Beach Manager</h4><ul class="st"><li>Gear station setup before arrival</li><li>PFD and wetsuit fitting</li><li>Manages launch zone</li><li>Monitors radio on shore</li><li>Oversees gear return</li><li>Lost &amp; found cleared</li></ul></div>
+      <div class="role-card support"><h4>⛵ Support Instructor</h4><ul class="st"><li>Rig boats before arrival</li><li>Help students gear up</li><li>1–2 boats each on water</li><li>Steering, tacking, communication</li><li>Guide boats back in</li><li>Assist de-rig</li></ul></div>
+      <div class="role-card hobie"><h4>🚢 Hobie Coach</h4><ul class="st"><li>Sail Hobie with up to 4 students</li><li>No separate coach boat needed</li><li>Ideal for junior coaches</li><li>Stay with your group</li><li>Communicate via radio</li><li>Return when lead calls</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRE-ARRIVAL ══ -->
+<div class="acc-item">
+  <div class="acc-hdr amber-hdr" onclick="toggleAcc(this)">
+    <span class="acc-title"><span class="acc-icon">🔧</span>Pre-Arrival Setup (30 min before)</span>
+    <span class="acc-chevron">▼</span>
+  </div>
+  <div class="acc-body">
+    <div class="g2">
+      <div class="lead-only">
+        <div class="role-card lead"><h4>👤 Lead Instructor</h4><ul class="st">
+          <li>Confirm boat count based on group size and conditions</li>
+          <li>Check wind and weather — have contingency plan ready</li>
+          <li>Check safety gear, radios, EpiPen location</li>
+          <li>Brief all support staff — roles, launch sequence, contingencies</li>
+          <li>Confirm coach boat assignments</li>
+          <li>Set the course — always give sailors somewhere to sail to</li>
+        </ul></div>
+      </div>
+      <div class="support-only">
+        <div class="role-card support"><h4>⛵ Support Instructor</h4><ul class="st">
+          <li>Rig RS Zests — sails up but furled</li>
+          <li>Check plugs in every boat</li>
+          <li>Check rudder functionality</li>
+          <li>Stage boats correctly for conditions — bow facing close-hauled and to sea</li>
+          <li>2 boat lengths from water, 1 boat length apart</li>
+          <li>Report any gear issues to lead before students arrive</li>
+        </ul></div>
+      </div>
+      <div>
+        <div class="role-card beach"><h4>🏖️ Beach Manager</h4><ul class="st">
+          <li>Wetsuits by the fence, organized by size</li>
+          <li>Life jacket racks opened and ready</li>
+          <li>Wetsuit bins set up</li>
+          <li>Classroom ready — chairs, whiteboard, pens</li>
+          <li>Office and back area clean</li>
+          <li>Confirm waiver status with office</li>
+        </ul></div>
+  </div>
+</div>
+
+    <h3 class="sub">Boat staging by wind direction</h3>
+    <div class="tw"><table>
+      <tr><th>Condition</th><th>Escapes</th><th>Zests</th></tr>
+      <tr><td>Easterly wind</td><td>Stage at 3rd beach from pier</td><td>Set up in plaza, move to ramp when ready</td></tr>
+      <tr><td>Westerly wind</td><td>Stage closest to pier</td><td>Set up in plaza, move to ramp when ready</td></tr>
+      <tr><td>All conditions</td><td>Bow facing close-hauled and to sea</td><td>No jib on Zests for school groups</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══ SESSION TIMELINE ══ -->
+<div class="acc-item">
+  <div class="acc-hdr green-hdr open" onclick="toggleAcc(this)">
+    <span class="acc-title"><span class="acc-icon">⛵</span>Session Timeline — 3 Hours</span>
+    <span class="acc-chevron">▼</span>
+  </div>
+  <div class="acc-body open">
+    <div class="timeline">
+
+      <div class="tblock">
+        <div class="ttime">0:00–0:30</div>
+        <div class="tcontent">
+          <span class="phase-badge brief">Classroom Briefing</span>
+          <h4>Welcome &amp; Land Instruction</h4>
+          <p>All students together in the classroom.</p>
+          <div class="lead-only">
+            <div class="role-card lead" style="margin-top:8px"><h4>👤 Lead runs the briefing</h4><ul class="st">
+              <li><strong>Welcome (3 min)</strong> — introduce staff, outline the day, key rules: listen, stay with your group, help each other</li>
+              <li><strong>Safety (5 min)</strong> — lifejackets always on near water, capsize is normal, whistle signals, who your coach is</li>
+              <li><strong>Boat parts (5 min)</strong> — sail, mast, sheets, tiller, boom, daggerboard. Hold tiller like a microphone, knuckles to the sky</li>
+              <li><strong>Propulsion (3 min)</strong> — flat sail = go, flappy sail = stop. Irons explained</li>
+              <li><strong>Points of sail (4 min)</strong> — no-go zone, reaching (what we're doing today), running</li>
+              <li><strong>Tacking steps (3 min)</strong> — Look, Talk, Push tiller, Back foot across, Switch sides facing forward and duck, Hand switch once seated</li>
+              <li><strong>Capsize (3 min)</strong> — stay calm, hold the boat, coach will come, it's more fun than it sounds</li>
+              <li><strong>What's next (2 min)</strong> — gear up, rigging, launch</li>
+            </ul></div>
+          </div>
+          <div class="support-only">
+            <div class="role-card support" style="margin-top:8px"><h4>⛵ Support during briefing</h4><ul class="st">
+              <li>Final boat checks while lead runs briefing</li>
+              <li>Launch coach boats</li>
+              <li>Be ready to assist gear-up when briefing ends</li>
+              <li>Beach manager assists any late arrivals quietly</li>
+            </ul></div>
+          </div>
+  </div>
+</div>
+
+      <div class="tblock">
+        <div class="ttime">0:30–1:00</div>
+        <div class="tcontent">
+          <span class="phase-badge brief">Land Practice</span>
+          <h4>Gear Up, Grouping &amp; Tacking Demo</h4>
+          <div class="g2" style="margin-top:8px">
+            <div class="role-card lead lead-only"><h4>👤 Lead</h4><ul class="st">
+              <li>Run tacking demo on a rigged boat on shore</li>
+              <li>Monitor student groupings — balanced pairs</li>
+              <li>Watch for any students who need extra attention</li>
+            </ul></div>
+            <div class="role-card support"><h4>⛵ Support / Beach Manager</h4><ul class="st">
+              <li>Help students get changed and PFDs fitted</li>
+              <li>Walk students through tacking practice on land</li>
+              <li>Watch for bad habits — correct tiller grip, foot position, hand switch timing</li>
+              <li>Assist late arrivals</li>
+            </ul></div>
+          </div>
+          <div class="al al-i" style="margin-top:8px"><div class="ai">💡</div><div class="at"><strong>Land tacking tip:</strong> Have students sit in the wrong spot on purpose — let them feel why it doesn't work. Then correct it. Sticks better than just telling them.</div></div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="ttime">1:00–2:15</div>
+        <div class="tcontent">
+          <span class="phase-badge water">On Water</span>
+          <h4>On-Water Sailing Instruction — 75 min</h4>
+          <div class="lead-only">
+            <div class="role-card lead" style="margin-top:8px"><h4>👤 Lead Instructor</h4><ul class="st">
+              <li>Launch boats in waves of 2–4 at a time</li>
+              <li>Start at 1:1 ratio (1 coach boat per student boat)</li>
+              <li>Cap at 4 student boats to 4 coach boats initially</li>
+              <li>Only launch 5th boat onward once stable</li>
+              <li>Scale back immediately if wind exceeds 10 knots</li>
+              <li>Rotate between groups giving individual feedback</li>
+              <li>Support struggling students personally</li>
+              <li>Keep communication going with beach via radio</li>
+            </ul></div>
+          </div>
+          <div class="support-only">
+            <div class="role-card support" style="margin-top:8px"><h4>⛵ Support Instructor</h4><ul class="st">
+              <li>1–2 boats assigned to you — stay with them</li>
+              <li>Drills: tacking figure 8, follow the leader</li>
+              <li>Focus on steering, tacking, communication</li>
+              <li>Give specific feedback — not just "good job"</li>
+              <li>Check in with lead via radio regularly</li>
+              <li>Don't leave your assigned boats unattended</li>
+            </ul></div>
+          </div>
+          <div class="role-card hobie" style="margin-top:8px"><h4>🚢 Hobie Coach</h4><ul class="st">
+            <li>Sail with up to 4 students aboard</li>
+            <li>Rotate students through skipper and crew positions</li>
+            <li>Keep radio on — respond when lead calls</li>
+            <li>Stay within the course area</li>
+          </ul></div>
+          <div class="al al-w" style="margin-top:8px"><div class="ai">⚡</div><div class="at"><strong>Launch sequence:</strong> 1:1 to start → cap at 4 boats → scale up once stable → scale back if wind over 10 knots. Never rush the launch.</div></div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="ttime">2:15–2:40</div>
+        <div class="tcontent">
+          <span class="phase-badge land">Return &amp; Derig</span>
+          <h4>Return to Shore &amp; De-rig — 25 min</h4>
+          <div class="g2" style="margin-top:8px">
+            <div class="role-card lead lead-only"><h4>👤 Lead</h4><ul class="st">
+              <li>Call all boats in via radio</li>
+              <li>Monitor order and pace of return</li>
+              <li>Ensure boats secured and sails dried and folded</li>
+            </ul></div>
+            <div class="role-card support"><h4>⛵ Support</h4><ul class="st">
+              <li>Guide boats in 1–2 at a time</li>
+              <li>Assist de-rigging with each crew</li>
+              <li>Quick informal debrief with each boat as they come in</li>
+            </ul></div>
+          </div>
+          <div class="role-card beach"><h4>🏖️ Beach Manager</h4><ul class="st">
+            <li>Oversee gear returns — PFDs and wetsuits</li>
+            <li>Monitor radio</li>
+            <li>Keep shore organized as students return</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="ttime">2:40–3:00</div>
+        <div class="tcontent">
+          <span class="phase-badge wrap">Wrap Up</span>
+          <h4>Group Debrief &amp; Departure — 20 min</h4>
+          <div class="lead-only">
+            <div class="role-card lead" style="margin-top:8px"><h4>👤 Lead runs the debrief</h4><ul class="st">
+              <li>Thank the group — "It was great sailing with you"</li>
+              <li>Ask: what did you learn today? What was your favourite moment?</li>
+              <li>Highlight good teamwork and progress — be specific</li>
+              <li>Quick Q&amp;A — use whiteboard if helpful</li>
+              <li>Tell them about next steps — camps, courses, Mac Crew</li>
+            </ul></div>
+          </div>
+          <div class="support-only">
+            <div class="role-card support" style="margin-top:8px"><h4>⛵ Support during debrief</h4><ul class="st">
+              <li>Engage with students — high fives, encouragement</li>
+              <li>Help students organize belongings</li>
+              <li>Clear lost &amp; found</li>
+              <li>Confirm all gear returned</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLASSROOM BRIEFING SCRIPT ══ -->
+<div class="card lead-only">
+  <div class="card-hdr blue"><p>Classroom Briefing — Full Script Guide</p></div>
+  <div class="card-body">
+    <p class="lead">30 minutes total. Teach only what students need to safely perform the drills. Less theory, more doing.</p>
+    <div class="g2">
+      <div class="inner-card"><h4>🚤 Boat parts to cover</h4><ul class="st"><li>Sail, mast, sheets, tiller, boom, daggerboard</li><li>They don't need to know all parts — just the ones they'll use</li><li>Use a rigged boat outside or whiteboard diagram</li></ul></div>
+      <div class="inner-card"><h4>🎮 Tiller grip</h4><ul class="st"><li>"Hold it like a microphone — knuckles to the sky"</li><li>Hold it in front of you</li><li>Push = boat turns away from you</li></ul></div>
+      <div class="inner-card"><h4>💨 Propulsion</h4><ul class="st"><li>Flat sail = boat goes</li><li>Flappy sail = boat slows</li><li>No-go zone = can't point directly into wind</li></ul></div>
+      <div class="inner-card"><h4>⚖️ Balance</h4><ul class="st"><li>Sit forward in the boat</li><li>Sit on the opposite side from the sail</li><li>Lean out when it gets windy</li></ul></div>
+    </div>
+    <h3 class="sub">Tacking steps — say these in order</h3>
+    <div class="tw"><table>
+      <tr><th>Step</th><th>Action</th><th>Watch for</th></tr>
+      <tr><td><strong>1. Look</strong></td><td>Check for other boats</td><td>Not looking before tacking</td></tr>
+      <tr><td><strong>2. Talk</strong></td><td>"Ready about — helming!"</td><td>Skipping the call</td></tr>
+      <tr><td><strong>3. Push tiller</strong></td><td>Push away smoothly</td><td>Pushing then pulling back</td></tr>
+      <tr><td><strong>4. Back foot across</strong></td><td>Step across first</td><td>Both feet moving at once</td></tr>
+      <tr><td><strong>5. Switch sides</strong></td><td>Face forward, duck under boom</td><td>Facing backward, hitting boom</td></tr>
+      <tr><td><strong>6. Hand switch</strong></td><td>Once seated — not during</td><td>Switching while crossing</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══ CONTINGENCIES ══ -->
+<div class="acc-item">
+  <div class="acc-hdr red-hdr" onclick="toggleAcc(this)">
+    <span class="acc-title"><span class="acc-icon">🚨</span>Contingency Plans</span>
+    <span class="acc-chevron">▼</span>
+  </div>
+  <div class="acc-body">
+    <div class="g3">
+      <div>
+        <h3 class="sub">🌬️ Heavy Wind (10+ knots)</h3>
+        <ul class="st">
+          <li>Reduce number of boats on water</li>
+          <li>Set up a beach station for remaining students</li>
+          <li>Consider rides — coaches sail students in Hobies or Zests</li>
+          <li>Swap students in and out via coach boats</li>
+          <li>Lead makes the call — support follows immediately</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">🍃 Light / No Wind</h3>
+        <ul class="st">
+          <li>Still launch — paddling and boat feel are valuable</li>
+          <li>Ball tag on the water (coach boats included)</li>
+          <li>Follow the leader — coach boat leads, students follow</li>
+          <li>If truly no wind — tacking practice on land, knots, boat parts quiz</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">🚨 Emergency on Water</h3>
+        <ul class="st">
+          <li>Lead calls all boats in via radio immediately</li>
+          <li>Support stays with student boats until cleared</li>
+          <li>Beach Manager clears shore and prepares for return</li>
+          <li>Activate EAP if required</li>
+          <li>File incident report — notify teacher and office</li>
+        </ul>
+      </div>
+    </div>
+    <div class="al al-d"><div class="ai">⚠️</div><div class="at"><strong>Teachers and chaperones who want to sail:</strong> Treat as adult participants. Life jacket required, safety briefing before getting in a boat, paired with a coach boat at all times.</div></div>
+  </div>
+</div>
+
+<!-- ══ POST SESSION ══ -->
+<div class="acc-item">
+  <div class="acc-hdr blue-hdr" onclick="toggleAcc(this)">
+    <span class="acc-title"><span class="acc-icon">📋</span>Post-Session — All Staff</span>
+    <span class="acc-chevron">▼</span>
+  </div>
+  <div class="acc-body">
+    <div class="g2">
+      <div>
+        <h3 class="sub">Wrap-up tasks</h3>
+        <ul class="st">
+          <li>Finish rinsing and drying all gear</li>
+          <li>Log any equipment issues in the Repairs Log</li>
+          <li>Confirm all students have left with their teacher</li>
+          <li>Clear lost &amp; found</li>
+          <li>Return classrooms to standard</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub lead-only">Team debrief (Lead runs)</h3>
+        <h3 class="sub support-only">Team debrief</h3>
+        <ul class="st">
+          <li>What went well — be specific</li>
+          <li>What to improve for next time</li>
+          <li>Any student or safety incidents to log</li>
+          <li>Equipment issues flagged to Aaron</li>
+          <li>Lead submits any incident reports before leaving</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+<script>
+
+function setRole(role) {
+  const body = document.body;
+  const btnLead = document.getElementById('btn-lead');
+  const btnSupport = document.getElementById('btn-support');
+  if (role === 'support') {
+    body.classList.add('support-view');
+    btnLead.classList.remove('active');
+    btnSupport.classList.add('active');
+  } else {
+    body.classList.remove('support-view');
+    btnLead.classList.add('active');
+    btnSupport.classList.remove('active');
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+
+function toggleAcc(el) {
+  const hdr = el;
+  const body = hdr.nextElementSibling;
+  const isOpen = hdr.classList.contains('open');
+  hdr.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+function openAll() {
+  document.querySelectorAll('.acc-hdr').forEach(h => {
+    h.classList.add('open');
+    h.nextElementSibling.classList.add('open');
+  });
+}
+function closeAll() {
+  document.querySelectorAll('.acc-hdr').forEach(h => {
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+}
+
+</script>
+</body>
+</html>
